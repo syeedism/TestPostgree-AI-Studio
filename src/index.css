@@ -1,0 +1,810 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-egyptian: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --valence-bg: #FAF6F0;
+  --valence-surface: #FFFFFF;
+  --valence-inset: #F2ECE3;
+  --valence-text: #181412;
+  --valence-track: #EDE6DC;
+  --valence-thumb: #C7BCB0;
+  --valence-thumb-hover: #EA580C;
+  color-scheme: light;
+}
+
+.dark {
+  --valence-bg: #111113;
+  --valence-surface: #18171A;
+  --valence-inset: #0C0C0E;
+  --valence-text: #FAF7F2;
+  --valence-track: #111113;
+  --valence-thumb: #2D2A2E;
+  --valence-thumb-hover: #F59E0B;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-size: 14.5px;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    html {
+      font-size: 13.5px;
+    }
+  }
+
+  @media (min-width: 1280px) and (max-width: 1535px) {
+    html {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1536px) and (max-width: 1919px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  html, body {
+    background-color: var(--valence-bg);
+    color: var(--valence-text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-egyptian {
+  font-family: var(--font-egyptian);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.valence-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 38, 38, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.valence-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #DC2626 0%,
+    #FACC15 50%,
+    #F97316 100%
+  );
+}
+
+/* Keep legacy class alias working smoothly */
+.valence-tricolor-bar {
+  background: linear-gradient(
+    90deg,
+    #DC2626 0%,
+    #FACC15 50%,
+    #F97316 100%
+  );
+}
+
+/* Custom adaptive scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--valence-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--valence-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--valence-thumb-hover);
+}
+
+/* Game & UI compositor-only animations */
+@keyframes valence-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.58);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes valence-tile-flip {
+  0% {
+    opacity: 0.4;
+    transform: scale3d(0.4, 1, 1) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale3d(1.08, 1.06, 1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+@keyframes valence-card-deal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.84) rotate(-5deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes valence-mine-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-7px, 3px, 0);
+  }
+  36% {
+    transform: translate3d(7px, -3px, 0);
+  }
+  54% {
+    transform: translate3d(-5px, -2px, 0);
+  }
+  72% {
+    transform: translate3d(5px, 2px, 0);
+  }
+}
+
+@keyframes valence-dice-tumble {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  22% {
+    transform: translate3d(0, -11px, 0) rotate(-18deg) scale(1.1);
+  }
+  48% {
+    transform: translate3d(0, 3px, 0) rotate(15deg) scale(0.94);
+  }
+  74% {
+    transform: translate3d(0, -5px, 0) rotate(-7deg) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes valence-dice-spin {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.96);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(0.96);
+  }
+}
+
+@keyframes valence-win-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes valence-win-burst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.75) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(28deg);
+  }
+}
+
+@keyframes valence-rocket-hover {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -5px, 0) rotate(3deg);
+  }
+}
+
+@keyframes valence-prism-spin {
+  0% {
+    transform: rotate(0deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@keyframes valence-slot-bounce {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes valence-ambient-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.07);
+    opacity: 0.78;
+  }
+}
+
+@keyframes valence-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes valence-aurora-drift {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+@keyframes valence-shimmer-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-game-pop {
+  animation: valence-pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tile-flip {
+  animation: valence-tile-flip 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-card-deal {
+  animation: valence-card-deal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-board-shake {
+  animation: valence-mine-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-dice-tumble {
+  animation: valence-dice-tumble 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dice-spin {
+  animation: valence-dice-spin 480ms linear infinite;
+}
+
+.animate-win-ring {
+  animation: valence-win-ring 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-win-burst {
+  animation: valence-win-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rocket-hover {
+  animation: valence-rocket-hover 900ms ease-in-out infinite;
+}
+
+.animate-prism-spin {
+  animation: valence-prism-spin 1.4s linear infinite;
+}
+
+.animate-slot-bounce {
+  animation: valence-slot-bounce 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ambient-float {
+  animation: valence-ambient-float 5.5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: valence-fade-up 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-aurora {
+  animation: valence-aurora-drift 11s ease-in-out infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: valence-shimmer-sweep 5.5s ease-in-out infinite;
+}
+
+.valence-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.valence-card-hover:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+@keyframes hourdrop-wing-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(3px, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hourdrop-wing-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0) scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-3px, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hourdrop-pillar-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.86);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hourdrop-emblem-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hourdrop-sand-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.75);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.6);
+  }
+}
+
+@keyframes hourdrop-ring-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes hourdrop-bar-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hourdrop-wing-left {
+  animation: hourdrop-wing-left 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hourdrop-wing-right {
+  animation: hourdrop-wing-right 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hourdrop-pillar-drop {
+  animation: hourdrop-pillar-drop 540ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-hourdrop-emblem-reveal {
+  animation: hourdrop-emblem-reveal 460ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.animate-hourdrop-sand-fall {
+  animation: hourdrop-sand-fall 950ms ease-in-out 280ms infinite;
+}
+
+.animate-hourdrop-ring-pulse {
+  animation: hourdrop-ring-pulse 1100ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+
+.animate-hourdrop-bar-fill {
+  transform-origin: left center;
+  animation: hourdrop-bar-fill 1450ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+@keyframes folder-open-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(-8deg) scale(0.96) translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes folder-item-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hologram-levitate {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+}
+
+@keyframes hologram-scan {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, 220%, 0);
+    opacity: 0;
+  }
+}
+
+.folder-stage {
+  perspective: 1100px;
+}
+
+.folder-cover-3d {
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 360ms ease;
+}
+
+.group:hover .folder-cover-3d,
+.group:focus-visible .folder-cover-3d {
+  transform: rotateX(-13deg) translate3d(0, -4px, 0);
+}
+
+.folder-sheet-left {
+  transform-origin: bottom center;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+}
+
+.group:hover .folder-sheet-left,
+.group:focus-visible .folder-sheet-left {
+  transform: translate3d(-4px, -16px, 0) rotate(-4deg);
+}
+
+.folder-sheet-right {
+  transform-origin: bottom center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+}
+
+.group:hover .folder-sheet-right,
+.group:focus-visible .folder-sheet-right {
+  transform: translate3d(5px, -22px, 0) rotate(4deg);
+}
+
+.folder-hologram-proj {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease, filter 300ms ease;
+  animation: hologram-levitate 4.4s ease-in-out infinite;
+}
+
+.group:hover .folder-hologram-proj,
+.group:focus-visible .folder-hologram-proj {
+  transform: translate3d(0, -14px, 0) scale(1.08);
+}
+
+.animate-hologram-scan {
+  animation: hologram-scan 3.4s ease-in-out infinite;
+}
+
+.animate-folder-open {
+  transform-origin: top center;
+  animation: folder-open-unfold 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-folder-item {
+  animation: folder-item-rise 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Sands of Amun 3x3 Slot animations */
+@keyframes gold-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes reel-strip-scroll {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes reel-land {
+  0% {
+    transform: translate3d(0, -24px, 0) scale(0.975);
+    opacity: 0.85;
+  }
+  62% {
+    transform: translate3d(0, 5px, 0) scale(1.012);
+    opacity: 1;
+  }
+  84% {
+    transform: translate3d(0, -2px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-sheen {
+  0% {
+    transform: translate3d(-140%, -20%, 0) rotate(22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(160%, 20%, 0) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes payline-draw {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.96;
+  }
+}
+
+@keyframes win-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.045);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes pillar-rise {
+  0% {
+    transform: scaleY(0.12);
+    opacity: 0;
+  }
+  60% {
+    transform: scaleY(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ray-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-gold-shimmer {
+  background-size: 220% auto;
+  animation: gold-shimmer 4s linear infinite;
+}
+
+.animate-reel-strip {
+  will-change: transform;
+  animation: reel-strip-scroll 240ms linear infinite;
+}
+
+.animate-reel-strip-turbo {
+  will-change: transform;
+  animation: reel-strip-scroll 150ms linear infinite;
+}
+
+.animate-reel-land {
+  animation: reel-land 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tile-sheen {
+  animation: tile-sheen 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-payline-draw {
+  stroke-dasharray: 160;
+  animation: payline-draw 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-win-pulse {
+  animation: win-pulse 1.15s ease-in-out infinite;
+}
+
+.animate-pillar-rise {
+  transform-origin: center;
+  animation: pillar-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ray-slow {
+  animation: ray-rotate 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-game-pop,
+  .animate-tile-flip,
+  .animate-card-deal,
+  .animate-board-shake,
+  .animate-dice-tumble,
+  .animate-dice-spin,
+  .animate-win-ring,
+  .animate-win-burst,
+  .animate-rocket-hover,
+  .animate-prism-spin,
+  .animate-slot-bounce,
+  .animate-ambient-float,
+  .animate-fade-up,
+  .animate-aurora,
+  .animate-shimmer-sweep,
+  .animate-hourdrop-wing-left,
+  .animate-hourdrop-wing-right,
+  .animate-hourdrop-pillar-drop,
+  .animate-hourdrop-emblem-reveal,
+  .animate-hourdrop-sand-fall,
+  .animate-hourdrop-ring-pulse,
+  .animate-hourdrop-bar-fill,
+  .folder-hologram-proj,
+  .animate-hologram-scan,
+  .animate-folder-open,
+  .animate-folder-item,
+  .animate-gold-shimmer,
+  .animate-reel-strip,
+  .animate-reel-strip-turbo,
+  .animate-reel-land,
+  .animate-tile-sheen,
+  .animate-payline-draw,
+  .animate-win-pulse,
+  .animate-pillar-rise,
+  .animate-ray-slow {
+    animation: none !important;
+    transition: none !important;
+  }
+  .valence-card-hover:hover,
+  .group:hover .folder-cover-3d,
+  .group:focus-visible .folder-cover-3d,
+  .group:hover .folder-sheet-left,
+  .group:hover .folder-sheet-right,
+  .group:hover .folder-hologram-proj {
+    transform: none;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "projectId": "sandbox-not-configured",
+  "appId": "1:000000000000:web:0000000000000000000000",
+  "apiKey": "sandbox-not-configured",
+  "authDomain": "sandbox-not-configured.firebaseapp.com",
+  "firestoreDatabaseId": "sandbox-not-configured",
+  "storageBucket": "sandbox-not-configured.firebasestorage.app",
+  "messagingSenderId": "000000000000",
+  "measurementId": "",
+  "oAuthClientId": "sandbox-not-configured.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}
