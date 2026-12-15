@@ -14,6 +14,8 @@ These are workflow guardrails, not technical file locks. The production reposito
 
 ## Local development
 
-Install dependencies with `npm ci`, then run `npm run dev`. The app needs separate sandbox services and credentials for features that use a database, Firebase, email, or third-party APIs. Do not use production credentials for local or AI Studio previews.
+You do not need secrets or external-service credentials to import this repository into AI Studio or make UI and game changes. The Firebase settings are placeholders, and this workspace is not connected to production data. If AI Studio displays a credentials prompt, dismiss it; do not enter production values or connect Firebase, a database, email, or Render.
+
+For local development, install dependencies with `npm ci`, then run `npm run dev`. Backend integrations that require external services should be mocked for design previews and handled separately when intentionally porting changes to the production repository.
 
 `render.yaml` is retained as a reference for the main app's deployment setup. Do not create a Render Blueprint from this workspace.
